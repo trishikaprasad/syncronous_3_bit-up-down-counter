@@ -1,0 +1,22 @@
+module up_down_counter_3bit(
+        input clk,rst,m,
+        output reg [2:0]Q
+    );
+    wire T0,T1,T2;
+    assign T0=1;
+    assign T1=Q[0]^m;
+    assign T2=(~m&Q[1]&Q[0])|(m&~Q[1]&~Q[0]);
+    always @(posedge clk)
+begin
+    if (rst)
+    begin
+        Q <= 3'b000;
+    end
+    else
+    begin
+        Q[0] <= Q[0] ^ T0;
+        Q[1] <= Q[1] ^ T1;
+        Q[2] <= Q[2] ^ T2;
+    end
+    end
+    endmodule
